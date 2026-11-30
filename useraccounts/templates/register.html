@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+</head>
+<body>
+    <form action="{% url 'register' %}" method="POST">
+        {% csrf_token %}
+        <p>Enter your First Name: <input type="text" name="firstname" placeholder="First Name"> </p>
+        <p>Enter your Last Name: <input type="text" name="lastname" placeholder="Last Name"> </p>
+        <p>Enter your Nick Name: <input type="text" name="nickname" placeholder="Nick Name"> </p>
+        <p>Enter your e-mail: <input type="text" name="email" placeholder="mail id"></p>
+        <p>Enter your Mobile Number: <input type="number" name="mobilenumber" placeholder="contact no."></p>
+        <p>Create Password: <input type="password" name="Pwd1" ></p>
+        <p>Confirm Password: <input type="password" name="Pwd2" ><br></p>
+        <br>
+        <input type="submit">
+    </form>
+    
+</body>
+</html>
