@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     #user defined apps
     'application',
     'useraccounts',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [

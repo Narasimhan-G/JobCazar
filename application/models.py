@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User,auth
 
 class JobApplication(models.Model):
     class JobStatus(models.TextChoices):
@@ -7,7 +8,7 @@ class JobApplication(models.Model):
         WAITLISTED = 'Waitlisted','waitlisted'
         ONGOING = 'Ongoing','ongoing'
         UNAPPLIED = 'NotApplied','notapplied'
-
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='applications')
     company = models.CharField(max_length=100)
     job_title = models.CharField(max_length=100)
     location = models.CharField(max_length=100)
