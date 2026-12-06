@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CareerSpace | Job Tracker</title>
+    <title>JobCazar | Job Tracker</title>
 
     <!-- Bootstrap -->
     <link href="{% static 'node_modules/bootstrap/dist/css/bootstrap.min.css' %}" rel="stylesheet">
@@ -17,33 +17,28 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'application/css/style.css' %}">
+
 </head>
 
 <body>
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <div class="brand">Career<span>Space.</span></div>
+        <div class="brand">Job<span>Cazar.</span></div>
 
         <div class="nav-label">WORKSPACE</div>
 
         <a href="{% url 'home' %}" class="side-link active">
             ▦ &nbsp; Overview
         </a>
-
-        <a href="{% url 'application_list' %}" class="side-link" >
+        <a href="#applications" id = 'side-link'>
             ▤ &nbsp; My Applications
         </a>
-
         <a href="#" class="side-link">◷ &nbsp; Calendar</a>
 
         <div class="nav-label">MANAGE</div>
 
         <a href="#" class="side-link">⚙ &nbsp; Settings</a>
-
-        <a href="{% url 'register' %}" class="side-link">
-            ＋ &nbsp; Create Account
-        </a>
 
         <div class="sidebar-footer">
             <strong>Your Career Journey</strong>
@@ -60,19 +55,32 @@
             <div>
                 <p class="eyebrow">YOUR CAREER WORKSPACE</p>
                 <h1>Overview</h1>
-                <p class="subtitle">
-                    Track your progress and stay organized.
-                </p>
+                <p class="subtitle">Track your progress and stay organized.</p>
             </div>
 
-            <button type="button"
-                    class="btn-add"
-                    data-bs-toggle = "modal"
-                    data-bs-target = "#addApplicationModal">
-                + Add Application
-                </button>   
-            
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <span class="welcome-text">Hi, {{ user.first_name }}</span>
+                    <a href="{% url 'logout' %}" class="btn-login">Logout</a>&nbsp;&nbsp;
+
+                    <button type="button"
+                            class="btn-add"
+                            data-bs-toggle="modal"
+                            data-bs-target="#addApplicationModal">
+                        &nbsp;+ Add Application
+                    </button>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn-register">
+                        + Create Account
+                    </a> &nbsp;
+
+                    <a href="{% url 'login' %}" class="btn-login">
+                        Log In
+                    </a>
+                {% endif %}
+            </div>
         </header>
+
 
 
         <!-- Welcome Section -->
@@ -118,77 +126,46 @@
 
 
         <!-- Recent Applications -->
-        <section class="applications-section">
+        <section class="applications-section" id = 'applications'>
 
             <div class="section-header">
                 <div>
                     <h3>Recent Applications</h3>
                     <p>Your latest job application activity.</p>
                 </div>
-
-                <a href="{% url 'application_list' %}">
-                    View all →
-                </a>
+                <div>
+                    <a href="#" id = 'viewallapplications'>&nbsp;&nbsp;View all</a> 
+                </div>
+                
             </div>
-
-
+            
             <div class="table-responsive">
                 <table class="application-table">
 
-                    <thead>
-                        <tr>
-                            <th>COMPANY</th>
-                            <th>POSITION</th>
-                            <th>LOCATION</th>
-                            <th>APPLIED ON</th>
-                            <th>STATUS</th>
-                            <th>JOB DESCRIPTION</th>
-                            <th>JOB URL</th>
-                            <th>NOTES</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for app in recent_applications %}
-                        <tr>
-                            <td class="company">{{ app.company }}</td>
-                            <td>{{ app.job_title }}</td>
-                            <td>{{ app.location }}</td>
-                            <td>{{ app.date|date:"d M Y" }}</td>
-                            <td>{{ app.url}}</td>
-                            <td>{{ app.jobdescription }}</td>
-
-                            <td>
-                                <span class="status {{ app.status|slugify }}">
-                                    {{ app.status }}
-                                </span>
-                            </td>
-                        </tr>
-
-                        {% empty %}
-                        <tr>
-                            <td colspan="15" class="empty-state">
-                                <div>📂</div>
-                                <strong>No applications yet</strong>
-                                <p>Start tracking your job search today.</p>
-
-                                <a href="{% url 'add_application' %}" class="btn-add">
-                                    + Add your first application
-                                </a>
-                            </td>
-                        </tr>
-                        {% endfor %}
-
-                    </tbody>
-                </table>
+                <thead>
+                    <tr> 
+                        <th>S.No</th>
+                        <th>COMPANY</th>
+                        <th>POSITION</th>
+                        <th>LOCATION</th>
+                        <th>APPLIED ON</th>
+                        <th>STATUS</th>
+                        <th>JOB DESCRIPTION</th>
+                        <th>JOB URL</th>
+                        <th>NOTES</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id = 'applicationstablebody'>
+                </tbody>
+            </table>
             </div>
 
         </section>
 
 
         <footer>
-            Made for your next big opportunity. © 2026 CareerSpace
+            Made for your next big opportunity. © 2026 JobCazar
         </footer>
 
     </main>
@@ -230,10 +207,11 @@
 
                 <!-- Modal Body -->
                 <div class="modal-body">
-                    <form method="POST" action="{% url 'add_application' %}" enctype="multipart/form-data">
+                    <form method="POST" action="{% url 'applications_list' %}" enctype="multipart/form-data">
                         {% csrf_token %}
+                        <input type="hidden" id="appId">
                         <p>Company: <input type="text" name="company" placeholder="e.g Google"><br></p>
-                        <p>Job Title: <input type="text" name="title" placeholder="e.g SDE"><br></p>
+                        <p>Job Title: <input type="text" name="job_title" placeholder="e.g SDE"><br></p>
                         <p>Location: <input type="text" name="location" placeholder="e.g Chennai"><br></p>
                         <p>Date: <input type="date" name="date"><br></p>
                         <p><label for="jobstatus">Choose the status:</label>
@@ -244,7 +222,7 @@
                             <option value="Waitlisted">Waitlisted</option>
                             <option value="Ongoing">Ongoing</option>
                         </select></p>
-                        <p>JD: <input type="file" name="jobdescription"><br></p>
+                        <p>JD: <input type="file" name="jobDescription"><br></p>
                         <p>Job URL: <input type="url" name="url"><br></p>
                         <p>Notes: <input type="text" name="notes"><br></p>
                         <!-- Modal Footer -->
@@ -258,6 +236,73 @@
 
                             <button type="submit" class="btn btn-success">
                                 Save Application
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- edit Application Modal -->
+    <div class="modal fade" id="editApplicationModal"
+        tabindex="-1"
+        aria-labelledby="editApplicationModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="editApplicationModalLabel">
+                            Edit Application
+                        </h5>
+                        <small class="text-muted">
+                            Change the details of your job application.
+                        </small>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <form method="POST" action="{% url 'applications_list' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" id="editAppId">
+                        <p>Company: <input type="text" id="editcompany" name = "company" placeholder="e.g Google"><br></p>
+                        <p>Job Title: <input type="text" id="edittitle" name = "job_title" placeholder="e.g SDE"><br></p>
+                        <p>Location: <input type="text" id="editlocation"name = "location" placeholder="e.g Chennai"><br></p>
+                        <p>Date: <input type="date" id="editdate" name="date"><br></p>
+                        <p><label for="jobstatus">Choose the status:</label>
+                        <select id="editstatus" name="status" required>
+                            <option value="NotApplied">Not Applied</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Waitlisted">Waitlisted</option>
+                            <option value="Ongoing">Ongoing</option>
+                        </select></p>
+                        <p>JD: <input type="file" id="editjobdescription" name = "jobdescription"><br></p>
+                        <p>Job URL: <input type="url" id="editurl" name="url"><br></p>
+                        <p>Notes: <input type="text" id="editnotes" name="notes"><br></p>
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="btn btn-success">
+                                Save changes
                             </button>
 
                         </div>

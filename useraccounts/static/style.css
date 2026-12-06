@@ -1,0 +1,67 @@
+body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #172554;
+            text-align: center;
+        }
+
+        .brand span {
+            color: #2563eb;
+        }
+
+        .tagline {
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-control {
+            padding: 12px 14px;
+            border-radius: 9px;
+            border: 1px solid #dbe1ea;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        .login-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .register-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
